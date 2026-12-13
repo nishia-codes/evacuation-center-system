@@ -1,0 +1,560 @@
+
+/* =========================================================
+   REGISTER BARANGAY
+   SUPER ADMIN - MUNICIPAL ADMINISTRATION
+   ========================================================= */
+
+/* PAGE HEADING */
+
+.sa-register-heading {
+    width: 100%;
+    margin-bottom: 22px;
+}
+
+.sa-register-heading h1 {
+    margin: 0 0 7px;
+    color: #0d3b66;
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.sa-register-heading p {
+    margin: 0;
+    color: #52677d;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* =========================================================
+   MAIN TWO-COLUMN LAYOUT
+   ========================================================= */
+
+.sa-register-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.8fr) minmax(260px, 0.85fr);
+    align-items: start;
+    gap: 22px;
+
+    width: 100%;
+    max-width: 1450px;
+}
+
+/* =========================================================
+   PANELS
+   ========================================================= */
+
+.sa-panel {
+    min-width: 0;
+    padding: 24px;
+
+    background: #ffffff;
+    border: 1px solid #d5e0eb;
+    border-radius: 10px;
+
+    box-shadow: 0 2px 8px rgba(20, 50, 80, 0.05);
+}
+
+.sa-register-form-panel {
+    width: 100%;
+}
+
+/* =========================================================
+   FORM PANEL HEADING
+   ========================================================= */
+
+.sa-register-panel-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    margin-bottom: 24px;
+    padding-bottom: 17px;
+
+    border-bottom: 1px solid #e0e7ef;
+}
+
+.sa-register-panel-heading h3 {
+    margin: 0 0 5px;
+    color: #193650;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.sa-register-panel-heading p {
+    margin: 0;
+    color: #52677d;
+    font-size: 13px;
+}
+
+.sa-required-note {
+    color: #52677d;
+    font-size: 12px;
+}
+
+/* =========================================================
+   FORM GRID
+   ========================================================= */
+
+.sa-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 18px;
+
+    width: 100%;
+}
+
+.sa-form-group {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.sa-form-group label {
+    display: block;
+    margin-bottom: 7px;
+
+    color: #193650;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.sa-form-group label span {
+    color: #a52222;
+}
+
+.sa-form-group input,
+.sa-form-group select,
+.sa-form-group textarea {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    min-height: 45px;
+
+    padding: 11px 13px;
+
+    color: #193650;
+    background: #ffffff;
+
+    border: 1px solid #9aadc0;
+    border-radius: 6px;
+
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.sa-form-group input:focus,
+.sa-form-group select:focus,
+.sa-form-group textarea:focus {
+    border-color: #0d3b66;
+    outline: 3px solid rgba(13, 59, 102, 0.15);
+    outline-offset: 1px;
+}
+
+.sa-form-group input::placeholder,
+.sa-form-group textarea::placeholder {
+    color: #718398;
+    opacity: 1;
+}
+
+.sa-form-group small {
+    display: block;
+    margin-top: 5px;
+
+    color: #52677d;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.sa-form-group .error-message {
+    color: #a52222;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* =========================================================
+   LOCKED MUNICIPALITY AND PROVINCE INPUTS
+   ========================================================= */
+
+.sa-locked-input {
+    position: relative;
+    width: 100%;
+}
+
+.sa-locked-input input {
+    padding-right: 43px;
+    background: #f0f4f8;
+    color: #344d65;
+    cursor: not-allowed;
+}
+
+.sa-locked-input i {
+    position: absolute;
+    top: 50%;
+    right: 15px;
+
+    transform: translateY(-50%);
+
+    color: #52677d;
+    font-size: 14px;
+    pointer-events: none;
+}
+
+/* =========================================================
+   REGION NOTICE
+   ========================================================= */
+
+.sa-region-notice {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    margin: 19px 0;
+    padding: 12px 14px;
+
+    color: #16476f;
+    background: #edf5fc;
+
+    border: 1px solid #cbddeb;
+    border-radius: 6px;
+
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.sa-region-notice i {
+    color: #0d3b66;
+    font-size: 15px;
+}
+
+/* =========================================================
+   FULL-WIDTH ADDRESS FIELD
+   ========================================================= */
+
+.sa-full-field {
+    width: 100%;
+    margin-top: 18px;
+}
+
+.sa-full-field textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+/* =========================================================
+   INFORMATION NOTICE
+   ========================================================= */
+
+.sa-information-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+
+    margin-top: 22px;
+    padding: 14px 15px;
+
+    color: #344f69;
+    background: #f0f5fa;
+
+    border: 1px solid #d3e0eb;
+    border-left: 4px solid #0d3b66;
+    border-radius: 6px;
+
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.sa-information-notice i {
+    margin-top: 3px;
+    color: #0d3b66;
+    font-size: 15px;
+}
+
+/* =========================================================
+   FORM ACTION BUTTONS
+   ========================================================= */
+
+.sa-form-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    margin-top: 24px;
+    padding-top: 20px;
+
+    border-top: 1px solid #e0e7ef;
+}
+
+.sa-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    min-height: 43px;
+    padding: 10px 18px;
+
+    border-radius: 6px;
+
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+
+    text-decoration: none;
+    cursor: pointer;
+
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.sa-btn:hover {
+    text-decoration: none;
+}
+
+.sa-btn-cancel {
+    color: #344f69;
+    background: #ffffff;
+    border: 1px solid #aab9c8;
+}
+
+.sa-btn-cancel:hover {
+    color: #193650;
+    background: #edf2f7;
+}
+
+.sa-btn-primary {
+    color: #ffffff;
+    background: #0d3b66;
+    border: 1px solid #0d3b66;
+}
+
+.sa-btn-primary:hover {
+    color: #ffffff;
+    background: #092e50;
+    border-color: #092e50;
+}
+
+/* =========================================================
+   RIGHT INFORMATION SIDEBAR
+   ========================================================= */
+
+.sa-register-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+
+    width: 100%;
+    min-width: 0;
+}
+
+.sa-info-panel {
+    padding: 20px;
+}
+
+.sa-info-panel h3 {
+    margin: 0 0 17px;
+    padding-bottom: 13px;
+
+    color: #0d3b66;
+    font-size: 16px;
+    font-weight: 700;
+
+    border-bottom: 1px solid #e0e7ef;
+}
+
+/* =========================================================
+   MUNICIPAL JURISDICTION
+   ========================================================= */
+
+.sa-jurisdiction-item {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+
+    padding: 11px 0;
+    border-bottom: 1px solid #edf1f5;
+}
+
+.sa-jurisdiction-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.sa-jurisdiction-item span {
+    color: #52677d;
+    font-size: 12px;
+}
+
+.sa-jurisdiction-item strong {
+    color: #193650;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+/* =========================================================
+   BEFORE YOU REGISTER CHECKLIST
+   ========================================================= */
+
+.sa-checklist-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+
+    margin-bottom: 15px;
+
+    color: #344f69;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.sa-checklist-item:last-child {
+    margin-bottom: 0;
+}
+
+.sa-checklist-item i {
+    margin-top: 3px;
+    color: #176b45;
+    font-size: 15px;
+}
+
+/* =========================================================
+   NEXT STEP CARD
+   ========================================================= */
+
+.sa-next-step {
+    padding: 21px;
+
+    color: #ffffff;
+    background: #0d3b66;
+
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(20, 50, 80, 0.08);
+}
+
+.sa-next-step h3 {
+    margin: 0 0 10px;
+
+    color: #ffffff;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.sa-next-step p {
+    margin: 0;
+
+    color: #e0eaf4;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* =========================================================
+   SUCCESS AND VALIDATION MESSAGES
+   ========================================================= */
+
+.alert-success,
+.alert-error {
+    margin-bottom: 18px;
+    padding: 13px 15px;
+
+    border-radius: 6px;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.alert-success {
+    color: #145c3d;
+    background: #e1f3e8;
+    border: 1px solid #a8d9bb;
+}
+
+.alert-error {
+    color: #8c2020;
+    background: #fce8e8;
+    border: 1px solid #e9b4b4;
+}
+
+.alert-error ul {
+    margin-left: 18px;
+}
+
+/* =========================================================
+   RESPONSIVE TABLET
+   ========================================================= */
+
+@media (max-width: 1100px) {
+    .sa-register-layout {
+        grid-template-columns: minmax(0, 1.5fr) minmax(230px, 0.8fr);
+        gap: 16px;
+    }
+
+    .sa-panel {
+        padding: 19px;
+    }
+
+    .sa-form-grid {
+        gap: 17px 13px;
+    }
+}
+
+/* =========================================================
+   RESPONSIVE MOBILE
+   ========================================================= */
+
+@media (max-width: 760px) {
+    .sa-register-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .sa-register-sidebar {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: start;
+    }
+
+    .sa-next-step {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 520px) {
+    .sa-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .sa-register-sidebar {
+        grid-template-columns: 1fr;
+    }
+
+    .sa-next-step {
+        grid-column: auto;
+    }
+
+    .sa-register-heading h1 {
+        font-size: 23px;
+    }
+
+    .sa-panel {
+        padding: 16px;
+    }
+
+    .sa-form-actions {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    .sa-btn {
+        width: 100%;
+    }
+}
+
+/* =========================================================
+   ACCESSIBILITY: REDUCED MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .sa-btn {
+        transition: none;
+    }
+}

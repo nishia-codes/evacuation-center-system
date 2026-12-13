@@ -1,0 +1,507 @@
+/* =========================================================
+   HOUSEHOLD MANAGEMENT & REGISTRATION
+   File: public/css/user/household.css
+   Soft Slate-Blue Light Theme (Eye-Friendly & Clean)
+   ========================================================= */
+
+:root {
+    --hh-bg: #f4f8fc;
+    --hh-surface: #ffffff;
+    --hh-surface-soft: #f8fbfe;
+    --hh-header: #edf3f8;
+    --hh-thead: #dce9f5;
+    --hh-text: #193650;
+    --hh-heading: #0d3b66;
+    --hh-muted: #536b82;
+    --hh-border: #d7e1eb;
+    --hh-border-subtle: #e2eaf2;
+    --hh-border-strong: #9aadc0;
+    --hh-navy: #0d3b66;
+    --hh-navy-dark: #092e50;
+    --hh-blue: #1769aa;
+    --hh-green: #176b3a;
+    --hh-orange: #805500;
+    --hh-red: #982323;
+    --hh-focus: #ffbf47;
+}
+
+/* Skip Link (Accessibility) */
+.skip-link {
+    position: absolute;
+    left: -9999px;
+    top: auto;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}
+
+.skip-link:focus {
+    position: fixed;
+    left: 1rem;
+    top: 1rem;
+    width: auto;
+    height: auto;
+    padding: 0.5rem 0.9rem;
+    background: var(--hh-navy);
+    color: #ffffff;
+    border-radius: 0.4rem;
+    z-index: 10000;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+/* Main Container */
+.hh-container {
+    width: 100%;
+    max-width: 1600px;
+    margin: 0 auto;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 1rem 1.25rem 2rem;
+    color: var(--hh-text);
+}
+
+/* Header */
+.hh-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.85rem;
+    margin-bottom: 1.1rem;
+}
+
+.hh-title {
+    margin: 0;
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: var(--hh-heading);
+    line-height: 1.25;
+}
+
+.hh-subtitle {
+    margin: 0.25rem 0 0;
+    font-size: 0.875rem;
+    color: var(--hh-muted);
+}
+
+/* Alerts */
+.hh-alert {
+    padding: 0.75rem 0.95rem;
+    border-radius: 0.5rem;
+    margin-bottom: 1rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    border: 1px solid transparent;
+    line-height: 1.45;
+}
+
+.hh-alert-success {
+    background: #eaf6ee;
+    color: #145b32;
+    border-color: #a8d5b8;
+}
+
+.hh-alert-warning {
+    background: #fff6df;
+    color: #755000;
+    border-color: #e7d3a0;
+}
+
+.hh-alert-danger {
+    background: #fff0f0;
+    color: #8b2020;
+    border-color: #e6b2b2;
+}
+
+/* Summary Stats (Soft & Clean — No Harsh Dark Top Borders) */
+.hh-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 0.85rem;
+    margin-bottom: 1rem;
+}
+
+.hh-stat-card {
+    background: var(--hh-surface);
+    border: 1px solid var(--hh-border);
+    border-radius: 0.6rem;
+    padding: 0.95rem 1.1rem;
+    box-shadow: 0 2px 8px rgba(20, 48, 75, 0.04);
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.hh-stat-card:nth-child(1) {
+    background: linear-gradient(180deg, #f7fbff 0%, #ffffff 100%);
+    border-left: 4px solid #1769aa;
+}
+
+.hh-stat-card:nth-child(2) {
+    background: linear-gradient(180deg, #fffdf7 0%, #ffffff 100%);
+    border-left: 4px solid #c98a18;
+}
+
+.hh-stat-card:nth-child(3) {
+    background: linear-gradient(180deg, #fff9f9 0%, #ffffff 100%);
+    border-left: 4px solid #b83b3b;
+}
+
+.hh-stat-label {
+    font-size: 0.76rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--hh-muted);
+}
+
+.hh-stat-value {
+    font-size: 1.55rem;
+    font-weight: 700;
+    color: var(--hh-heading);
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Cards & Panels */
+.hh-card {
+    background: var(--hh-surface);
+    border: 1px solid var(--hh-border);
+    border-radius: 0.6rem;
+    padding: 1.05rem 1.2rem;
+    margin-bottom: 1rem;
+    box-shadow: 0 2px 8px rgba(20, 48, 75, 0.04);
+}
+
+.hh-card-title {
+    margin: 0 0 0.85rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid var(--hh-border-subtle);
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--hh-heading);
+}
+
+.hh-card > p {
+    margin: 0.45rem 0;
+    font-size: 0.88rem;
+    color: var(--hh-text);
+}
+
+.hh-card > p strong {
+    color: var(--hh-heading);
+    display: inline-block;
+    min-width: 155px;
+}
+
+/* Form Grids & Inputs */
+.hh-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem;
+}
+
+.hh-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.85rem;
+}
+
+@media (max-width: 820px) {
+    .hh-grid-3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .hh-grid-2,
+    .hh-grid-3 {
+        grid-template-columns: 1fr;
+    }
+}
+
+.hh-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    margin-bottom: 0.85rem;
+    min-width: 0;
+}
+
+.hh-label {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--hh-text);
+}
+
+.hh-required {
+    color: var(--hh-red);
+}
+
+.hh-help {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--hh-muted);
+    line-height: 1.35;
+}
+
+.hh-input,
+.hh-select,
+.hh-textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0.46rem 0.7rem;
+    border: 1px solid var(--hh-border-strong);
+    border-radius: 0.42rem;
+    font-size: 0.85rem;
+    color: var(--hh-text);
+    background: var(--hh-surface);
+    min-height: 38px;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.hh-input::placeholder,
+.hh-textarea::placeholder {
+    color: #708599;
+}
+
+.hh-input[readonly] {
+    background: var(--hh-header);
+    color: var(--hh-muted);
+    cursor: not-allowed;
+}
+
+.hh-textarea {
+    min-height: 68px;
+    resize: vertical;
+}
+
+/* Buttons (Soft, Clean & Proportional) */
+.hh-actions {
+    display: inline-flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.hh-actions form {
+    margin: 0;
+}
+
+.hh-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    padding: 0.44rem 0.85rem;
+    min-height: 36px;
+    border-radius: 0.4rem;
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    border: 1px solid transparent;
+    white-space: nowrap;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+/* Table row compact buttons */
+.hh-table .hh-btn {
+    padding: 0.32rem 0.65rem;
+    min-height: 31px;
+    font-size: 0.76rem;
+}
+
+.hh-btn-primary {
+    background: var(--hh-navy);
+    color: #ffffff;
+    border-color: var(--hh-navy);
+}
+
+.hh-btn-primary:hover {
+    background: var(--hh-navy-dark);
+}
+
+/* Soft tinted Edit button inside tables so it doesn't overpower the screen */
+.hh-table .hh-btn-primary {
+    background: #eef5fc;
+    color: #0d3b66;
+    border-color: #9ec0df;
+}
+
+.hh-table .hh-btn-primary:hover {
+    background: #dce9f5;
+}
+
+.hh-btn-secondary {
+    background: #ffffff;
+    color: var(--hh-text);
+    border-color: var(--hh-border-strong);
+}
+
+.hh-btn-secondary:hover {
+    background: var(--hh-header);
+}
+
+/* Soft tinted Delete button (not harsh dark crimson block) */
+.hh-btn-danger {
+    background: #fff5f5;
+    color: #982323;
+    border-color: #e0b0b0;
+}
+
+.hh-btn-danger:hover {
+    background: #ffe6e6;
+    border-color: #cf8f8f;
+}
+
+/* Tables */
+.hh-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--hh-border);
+    border-radius: 0.48rem;
+}
+
+.hh-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.83rem;
+}
+
+.hh-table th,
+.hh-table td {
+    padding: 0.65rem 0.8rem;
+    text-align: left;
+    border-bottom: 1px solid var(--hh-border-subtle);
+    vertical-align: middle;
+    color: #29445e;
+}
+
+.hh-table th {
+    background: var(--hh-thead);
+    color: #173b5b;
+    border-bottom: 1px solid #c5d7e8;
+    font-weight: 700;
+    font-size: 0.78rem;
+    white-space: nowrap;
+}
+
+.hh-table td strong {
+    color: #173b5b;
+}
+
+.hh-table tbody tr:hover {
+    background: #f5f9fd;
+}
+
+.hh-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Soft Pastel Status Badges */
+.hh-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.2rem 0.62rem;
+    border-radius: 9999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    border: 1px solid #cbd8e6;
+    background: #edf3f8;
+    color: #29445e;
+    white-space: nowrap;
+}
+
+.hh-badge-approved {
+    background: #e8f5ed;
+    color: #145b32;
+    border-color: #a8d5b8;
+}
+
+.hh-badge-pending {
+    background: #fff6df;
+    color: #755000;
+    border-color: #e7d3a0;
+}
+
+.hh-badge-returned {
+    background: #fff0f0;
+    color: #8b2020;
+    border-color: #e6b2b2;
+}
+
+/* Family Member Cards (_form.blade.php) */
+.hh-member-card {
+    background: var(--hh-surface-soft);
+    border: 1px solid var(--hh-border);
+    border-radius: 0.55rem;
+    padding: 0.95rem 1.05rem;
+    margin-bottom: 0.85rem;
+}
+
+.hh-member-card:last-child {
+    margin-bottom: 0;
+}
+
+.hh-member-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    padding-bottom: 0.6rem;
+    margin-bottom: 0.8rem;
+    border-bottom: 1px solid var(--hh-border-subtle);
+    color: var(--hh-heading);
+}
+
+/* Vulnerability Checkboxes */
+.hh-vuln-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.15rem;
+}
+
+.hh-vuln-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.36rem 0.68rem;
+    background: var(--hh-surface);
+    border: 1px solid var(--hh-border);
+    border-radius: 0.4rem;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--hh-text);
+    cursor: pointer;
+    user-select: none;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.hh-vuln-item:hover {
+    background: var(--hh-header);
+    border-color: var(--hh-border-strong);
+}
+
+.hh-vuln-item input[type="checkbox"] {
+    width: 15px;
+    height: 15px;
+    accent-color: var(--hh-navy);
+    margin: 0;
+    cursor: pointer;
+}
+
+/* Focus Accessibility */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid var(--hh-focus);
+    outline-offset: 2px;
+}

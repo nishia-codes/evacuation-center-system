@@ -1,0 +1,388 @@
+
+/* =====================================================
+   BARANGAY DRMS - GLOBAL LAYOUT
+   Accessible shared Admin layout
+===================================================== */
+
+:root {
+    --primary: #0d3b66;
+    --primary-dark: #092f52;
+    --primary-light: #28699f;
+    --primary-soft: #eaf2f9;
+
+    --background: #f3f6fa;
+    --surface: #ffffff;
+
+    --border: #dce5ee;
+
+    --text: #193b59;
+    --text-muted: #536b80;
+
+    --success: #176b43;
+    --danger: #a52a2a;
+
+    --shadow: 0 3px 14px rgba(20, 49, 76, 0.06);
+
+    --sidebar-width: 255px;
+    --radius: 10px;
+
+    --focus-color: #005fcc;
+}
+
+/* =====================================================
+   RESET
+===================================================== */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    min-height: 100%;
+    scroll-behavior: smooth;
+    scroll-padding-top: 85px;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    width: 100%;
+
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+
+    color: var(--text);
+    background: var(--background);
+
+    overflow-x: hidden;
+}
+
+/* =====================================================
+   ACCESSIBILITY
+===================================================== */
+
+.skip-link {
+    position: fixed;
+    top: 8px;
+    left: 8px;
+
+    z-index: 10000;
+
+    padding: 12px 18px;
+
+    background: var(--surface);
+    color: var(--primary-dark);
+
+    border: 2px solid var(--focus-color);
+    border-radius: 6px;
+
+    font-weight: 700;
+    text-decoration: none;
+
+    transform: translateY(-150%);
+}
+
+.skip-link:focus {
+    transform: translateY(0);
+}
+
+/* Visible keyboard focus */
+
+:focus {
+    outline: none;
+}
+
+:focus-visible {
+    outline: 3px solid var(--focus-color);
+    outline-offset: 3px;
+}
+
+/* Respect reduced-motion preferences */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* =====================================================
+   APPLICATION WRAPPER
+===================================================== */
+
+.app {
+    display: flex;
+
+    width: 100%;
+    min-height: 100vh;
+
+    align-items: stretch;
+}
+
+/* =====================================================
+   MAIN CONTENT
+===================================================== */
+
+.main {
+    display: flex;
+    flex: 1 1 0;
+
+    flex-direction: column;
+
+    width: 0;
+    min-width: 0;
+    min-height: 100vh;
+
+    overflow-x: hidden;
+}
+
+/* =====================================================
+   TOPBAR
+===================================================== */
+
+.topbar {
+    width: 100%;
+    min-height: 72px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 20px;
+
+    padding: 12px 26px;
+
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+}
+
+.topbar-heading {
+    min-width: 0;
+}
+
+.topbar h1 {
+    margin: 0;
+
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.35;
+
+    color: var(--primary-dark);
+}
+
+.topbar p {
+    margin: 4px 0 0;
+
+    font-size: 12px;
+    line-height: 1.4;
+
+    color: var(--text-muted);
+}
+
+/* =====================================================
+   PROFILE
+===================================================== */
+
+.profile {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    flex-shrink: 0;
+}
+
+.profile-info {
+    min-width: 0;
+}
+
+.profile strong {
+    display: block;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    color: var(--text);
+}
+
+.profile small {
+    display: block;
+
+    margin-top: 3px;
+
+    font-size: 11px;
+
+    color: var(--text-muted);
+}
+
+.avatar {
+    display: grid;
+    place-items: center;
+
+    width: 38px;
+    height: 38px;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    background: var(--primary);
+    color: #ffffff;
+
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* =====================================================
+   MODULE CONTENT WRAPPER
+===================================================== */
+
+.page-content {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+
+    flex: 1 0 auto;
+
+    padding: 24px;
+
+    background: var(--background);
+}
+
+/*
+    Each module owns its internal layout.
+
+    Examples:
+    .ec-page
+    .user-management-page
+    .disaster-page
+    .household-page
+
+    Avoid applying general padding to their root elements.
+*/
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media (max-width: 1024px) {
+
+    .topbar {
+        padding: 12px 20px;
+    }
+
+    .page-content {
+        padding: 20px;
+    }
+}
+
+@media (max-width: 760px) {
+
+    .topbar {
+        min-height: 65px;
+
+        padding: 10px 16px;
+
+        gap: 10px;
+    }
+
+    .topbar h1 {
+        font-size: 15px;
+    }
+
+    .topbar p {
+        font-size: 11px;
+    }
+
+    .profile {
+        gap: 8px;
+    }
+
+    .profile strong {
+        font-size: 11px;
+    }
+
+    .profile small {
+        font-size: 10px;
+    }
+
+    .avatar {
+        width: 34px;
+        height: 34px;
+    }
+
+    .page-content {
+        padding: 16px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .topbar {
+        min-height: 60px;
+    }
+
+    .topbar h1 {
+        font-size: 13px;
+    }
+
+    .topbar p {
+        font-size: 10px;
+    }
+
+    .profile-info {
+        display: none;
+    }
+
+    .page-content {
+        padding: 12px;
+    }
+}
+
+/* =====================================================
+   HIGH CONTRAST / PRINT
+===================================================== */
+
+@media (forced-colors: active) {
+
+    .avatar,
+    .sidebar,
+    .brand-icon {
+        border: 1px solid CanvasText;
+    }
+
+    :focus-visible {
+        outline: 3px solid Highlight;
+    }
+}
+
+@media print {
+
+    .sidebar,
+    .profile,
+    .skip-link {
+        display: none !important;
+    }
+
+    .main {
+        width: 100%;
+    }
+
+    .page-content {
+        padding: 0;
+    }
+
+    body {
+        background: #ffffff;
+        color: #000000;
+    }
+}
